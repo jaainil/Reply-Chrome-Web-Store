@@ -4,67 +4,171 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReplyBoost OSS</title>
+  <title>ReplyBoost v2</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 
 <body>
-  <div class="container">
+  <div class="app-container">
 
-    <!-- Main View: Generation & Preview -->
-    <div id="mainView">
-      <header class="main-header">
-        <div class="brand">
-          <h1>🚀 ReplyBoost</h1>
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <span class="icon">🚀</span>
+        <h1>ReplyBoost</h1>
+      </div>
+      <div class="header-actions">
+        <span
+          style="font-size: 0.65rem; color: var(--text-muted); padding: 4px 8px; background: var(--bg-tertiary); border-radius: 4px; margin-right: 6px;">v2.0</span>
+        <button id="shortcutsBtn" class="icon-btn" title="Keyboard Shortcuts (Alt+Shift+R)">⌨️</button>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="generator">✨ Create</button>
+      <button class="tab-btn" data-tab="history">📜 History</button>
+      <button class="tab-btn" data-tab="personas">🎭 Personas</button>
+      <button class="tab-btn" data-tab="settings">⚙️ Config</button>
+    </nav>
+
+    <!-- TAB CONTENT: GENERATOR -->
+    <main id="generator" class="tab-content active">
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <textarea id="inputText" placeholder="Select text on webpage or type here..." rows="3"></textarea>
+      </div>
+
+      <!-- Smart Controls -->
+      <div class="controls-grid">
+        <!-- Row 1: Persona & Language -->
+        <div class="control-group" title="Choose a personality style for your reply">
+          <label>Persona</label>
+          <select id="activePersona">
+            <!-- Populated by JS -->
+          </select>
         </div>
-        <button id="openSettingsBtn" class="icon-btn" title="Settings">⚙️</button>
-      </header>
-
-      <div class="content-area">
-        <!-- Input Section -->
-        <div class="section input-section">
-          <label for="inputText">Selected Text</label>
-          <textarea id="inputText" rows="3" placeholder="Select text on a webpage to start..."></textarea>
+        <div class="control-group" title="Select the language for your reply, or auto-detect from the input">
+          <label>Language</label>
+          <select id="language">
+            <option value="auto">🌐 Auto Detect</option>
+            <option value="English">English</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Hindi">Hindi</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Japanese">Japanese</option>
+          </select>
         </div>
 
-        <!-- Output Section -->
-        <div class="section output-section">
-          <label for="outputText">Generated Reply</label>
-          <div class="output-wrapper">
-            <textarea id="outputText" rows="6" placeholder="Reply will appear here..." readonly></textarea>
-            <div id="loadingIndicator" class="hidden">
-              <span class="spinner">⏳</span> Generating...
-            </div>
+        <!-- Row 2: Sliders -->
+        <div class="control-group full-width"
+          title="Control reply length: Short (quick response), Medium (balanced), Long (detailed explanation)">
+          <label class="slider-label">
+            <span>Length: <span id="lengthVal">Medium</span></span>
+          </label>
+          <input type="range" id="lengthSlider" min="0" max="2" step="1" value="1">
+          <div class="slider-labels">
+            <span>Short</span><span>Med</span><span>Long</span>
           </div>
         </div>
 
-        <!-- Actions -->
-        <div class="actions-grid">
-          <button id="copyBtn" class="btn secondary" title="Copy to Clipboard">📋 Copy</button>
-          <button id="regenerateBtn" class="btn primary">🔄 Regenerate</button>
-          <button id="resetBtn" class="btn danger" title="Clear All">🗑️</button>
+        <div class="control-group full-width"
+          title="Adjust tone boldness: 1-3 = Safe & polite, 4-6 = Balanced, 7-10 = Bold, edgy & opinionated">
+          <label class="slider-label">
+            <span>Spiciness: 🌶️ <span id="spiceVal">1</span>/10</span>
+          </label>
+          <input type="range" id="spiceSlider" min="1" max="10" step="1" value="1">
+        </div>
+
+        <!-- Row 3: Toggles -->
+        <div class="control-group full-width toggles">
+          <label class="toggle-label" title="Automatically add 1-3 relevant hashtags at the end of your reply">
+            <input type="checkbox" id="useHashtags">
+            <span>Auto-Hashtags</span>
+          </label>
+          <label class="toggle-label" title="Include emojis to make your reply more expressive and engaging">
+            <input type="checkbox" id="useEmoji" checked>
+            <span>Use Emojis</span>
+          </label>
         </div>
       </div>
-    </div>
 
-    <!-- Settings View: API Configuration -->
-    <div id="settingsView" class="hidden">
-      <header class="settings-header">
-        <button id="backAccBtn" class="icon-btn" title="Back">⬅️</button>
-        <h1>Settings</h1>
-      </header>
-
-      <div class="status-bar" id="statusBar">
-        <span id="statusIcon">⚪</span>
-        <span id="statusText">Not configured</span>
+      <!-- Action Buttons -->
+      <div class="action-bar">
+        <button id="resetBtn" class="btn text" title="Clear">🗑️</button>
+        <button id="generateBtn" class="btn primary big">
+          Generate Reply
+        </button>
       </div>
 
-      <form id="settingsForm">
-        <!-- Provider Selection -->
+      <!-- Output Area -->
+      <div class="output-area">
+        <div class="output-wrapper">
+          <textarea id="outputText" placeholder="Reply will appear here..." readonly></textarea>
+          <div id="loading" class="hidden">
+            <span class="spinner"></span> Generating...
+          </div>
+        </div>
+        <div class="output-actions">
+          <button id="copyBtn" class="btn secondary">📋 Copy</button>
+          <button id="retryBtn" class="btn secondary">🔄 Retry</button>
+        </div>
+      </div>
+    </main>
+
+
+    <!-- TAB CONTENT: HISTORY -->
+    <main id="history" class="tab-content">
+      <div class="list-header">
+        <h3>Recent Replies</h3>
+        <button id="clearHistoryBtn" class="btn danger small">Clear All</button>
+      </div>
+      <div id="historyList" class="scroll-list">
+        <!-- Items inserted by JS -->
+        <div class="empty-state">No replies generated yet.<br><span style="opacity: 0.7; font-size: 0.8rem;">Your
+            history will appear here.</span></div>
+      </div>
+    </main>
+
+
+    <!-- TAB CONTENT: PERSONAS -->
+    <main id="personas" class="tab-content">
+      <div class="list-header">
+        <h3>Your Personas</h3>
+        <button id="addPersonaBtn" class="btn primary small">+ New</button>
+      </div>
+
+      <div id="personaList" class="scroll-list">
+        <!-- Items inserted by JS -->
+      </div>
+
+      <!-- Mimic Me Section -->
+      <div class="mimic-section">
+        <button id="openMimicModalBtn" class="btn secondary full-width">
+          🤖 Train "Mimic Me" Persona
+        </button>
+      </div>
+    </main>
+
+
+    <!-- TAB CONTENT: SETTINGS (CONFIG) -->
+    <main id="settings" class="tab-content">
+      <form id="configForm">
+
+        <div class="status-card" id="apiStatus">
+          <div class="status-icon">⚪</div>
+          <div class="status-info">
+            <div class="status-title">API Status</div>
+            <div id="statusMsg" class="status-subtitle">Not Configured</div>
+          </div>
+        </div>
+
         <div class="form-group">
-          <label for="provider">AI Provider</label>
+          <label>Provider</label>
           <select id="provider" required>
-            <option value="">Select provider...</option>
+            <option value="">Select...</option>
             <option value="openai">OpenAI</option>
             <option value="gemini">Google Gemini</option>
             <option value="openrouter">OpenRouter</option>
@@ -72,59 +176,70 @@
           </select>
         </div>
 
-        <!-- API Key -->
         <div class="form-group">
-          <label for="apiKey">API Key</label>
-          <div class="input-with-toggle">
+          <label>API Key</label>
+          <div class="input-icon-wrapper">
             <input type="password" id="apiKey" placeholder="sk-..." required>
-            <button type="button" id="toggleKey" class="icon-btn" title="Show/Hide">👁️</button>
+            <button type="button" id="toggleKey" class="icon-toggle">👁️</button>
           </div>
         </div>
 
-        <!-- Custom Endpoint -->
-        <div class="form-group hidden" id="customEndpointGroup">
-          <label for="customEndpoint">Custom Endpoint URL</label>
-          <input type="url" id="customEndpoint" placeholder="https://your-server.com/v1/chat/completions">
+        <!-- Custom Endpoint Wrapper -->
+        <div id="customEndpointGroup" class="form-group hidden">
+          <label>Endpoint URL</label>
+          <input type="url" id="customEndpoint" placeholder="https://api.example.com/v1/chat/completions">
         </div>
 
-        <!-- Model Selection -->
         <div class="form-group">
-          <label for="model">Model</label>
+          <label>Model</label>
           <input type="text" id="model" placeholder="gpt-4o-mini" required>
-          <small class="hint" id="modelHint">Recommended: gpt-4o-mini</small>
         </div>
 
-        <!-- Tone Selector -->
-        <div class="form-group">
-          <label for="tone">Reply Tone</label>
-          <select id="tone">
-            <option value="casual">😊 Casual & Friendly</option>
-            <option value="formal">👔 Professional</option>
-            <option value="sarcastic">😏 Witty & Sarcastic</option>
-            <option value="helpful">🤝 Helpful & Informative</option>
-            <option value="enthusiastic">🎉 Enthusiastic & Positive</option>
-          </select>
+        <div class="settings-actions">
+          <button type="button" id="testConnectionBtn" class="btn secondary">Test Connection</button>
+          <button type="submit" class="btn primary">Save Config</button>
         </div>
 
-        <!-- System Prompt -->
-        <div class="form-group">
-          <label for="systemPrompt">System Prompt</label>
-          <textarea id="systemPrompt" rows="4" placeholder="Customize how the AI responds..."></textarea>
-          <button type="button" id="resetPrompt" class="link-btn">Reset to default</button>
+        <hr class="divider">
+
+        <div class="meta-actions">
+          <button type="button" id="exportBtn" class="btn secondary small">Export Settings</button>
+          <button type="button" id="importBtn" class="btn secondary small">Import Settings</button>
+          <input type="file" id="importFile" hidden accept=".json">
         </div>
 
-        <!-- Actions -->
-        <div class="actions">
-          <button type="button" id="testBtn" class="btn secondary">Test Connection</button>
-          <button type="submit" class="btn primary">Save Settings</button>
+        <div class="cost-estimator">
+          <span>Est. Cost: </span>
+          <span id="costDisplay" class="cost-val">$0.00 / reply</span>
         </div>
       </form>
+    </main>
 
-      <footer>
-        <a href="https://github.com/jainil/replyboost-oss" target="_blank">GitHub</a>
-        <span>•</span>
-        <span>v1.0.0</span>
-      </footer>
+  </div>
+
+  <!-- MODALS -->
+  <div id="personaModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Edit Persona</h3>
+      <input type="text" id="pName" placeholder="Persona Name (e.g. Professional)">
+      <textarea id="pPrompt" rows="5" placeholder="System prompt instructions..."></textarea>
+      <div class="modal-actions">
+        <button id="userId" class="hidden"></button> <!-- hidden ID storage -->
+        <button class="btn text close-modal">Cancel</button>
+        <button id="savePersonaBtn" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mimicModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Train "Mimic Me"</h3>
+      <p>Paste 3-5 examples of your writing style below:</p>
+      <textarea id="mimicInput" rows="6" placeholder="Tweet 1...&#10;Tweet 2...&#10;Comment 3..."></textarea>
+      <div class="modal-actions">
+        <button class="btn text close-modal">Cancel</button>
+        <button id="trainMimicBtn" class="btn primary">Create Persona</button>
+      </div>
     </div>
   </div>
 
