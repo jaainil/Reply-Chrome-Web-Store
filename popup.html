@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReplyBoost OSS</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Main View: Generation & Preview -->
+    <div id="mainView">
+      <header class="main-header">
+        <div class="brand">
+          <h1>🚀 ReplyBoost</h1>
+        </div>
+        <button id="openSettingsBtn" class="icon-btn" title="Settings">⚙️</button>
+      </header>
+
+      <div class="content-area">
+        <!-- Input Section -->
+        <div class="section input-section">
+          <label for="inputText">Selected Text</label>
+          <textarea id="inputText" rows="3" placeholder="Select text on a webpage to start..."></textarea>
+        </div>
+
+        <!-- Output Section -->
+        <div class="section output-section">
+          <label for="outputText">Generated Reply</label>
+          <div class="output-wrapper">
+            <textarea id="outputText" rows="6" placeholder="Reply will appear here..." readonly></textarea>
+            <div id="loadingIndicator" class="hidden">
+              <span class="spinner">⏳</span> Generating...
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions-grid">
+          <button id="copyBtn" class="btn secondary" title="Copy to Clipboard">📋 Copy</button>
+          <button id="regenerateBtn" class="btn primary">🔄 Regenerate</button>
+          <button id="resetBtn" class="btn danger" title="Clear All">🗑️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings View: API Configuration -->
+    <div id="settingsView" class="hidden">
+      <header class="settings-header">
+        <button id="backAccBtn" class="icon-btn" title="Back">⬅️</button>
+        <h1>Settings</h1>
+      </header>
+
+      <div class="status-bar" id="statusBar">
+        <span id="statusIcon">⚪</span>
+        <span id="statusText">Not configured</span>
+      </div>
+
+      <form id="settingsForm">
+        <!-- Provider Selection -->
+        <div class="form-group">
+          <label for="provider">AI Provider</label>
+          <select id="provider" required>
+            <option value="">Select provider...</option>
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="custom">Custom Endpoint</option>
+          </select>
+        </div>
+
+        <!-- API Key -->
+        <div class="form-group">
+          <label for="apiKey">API Key</label>
+          <div class="input-with-toggle">
+            <input type="password" id="apiKey" placeholder="sk-..." required>
+            <button type="button" id="toggleKey" class="icon-btn" title="Show/Hide">👁️</button>
+          </div>
+        </div>
+
+        <!-- Custom Endpoint -->
+        <div class="form-group hidden" id="customEndpointGroup">
+          <label for="customEndpoint">Custom Endpoint URL</label>
+          <input type="url" id="customEndpoint" placeholder="https://your-server.com/v1/chat/completions">
+        </div>
+
+        <!-- Model Selection -->
+        <div class="form-group">
+          <label for="model">Model</label>
+          <input type="text" id="model" placeholder="gpt-4o-mini" required>
+          <small class="hint" id="modelHint">Recommended: gpt-4o-mini</small>
+        </div>
+
+        <!-- Tone Selector -->
+        <div class="form-group">
+          <label for="tone">Reply Tone</label>
+          <select id="tone">
+            <option value="casual">😊 Casual & Friendly</option>
+            <option value="formal">👔 Professional</option>
+            <option value="sarcastic">😏 Witty & Sarcastic</option>
+            <option value="helpful">🤝 Helpful & Informative</option>
+            <option value="enthusiastic">🎉 Enthusiastic & Positive</option>
+          </select>
+        </div>
+
+        <!-- System Prompt -->
+        <div class="form-group">
+          <label for="systemPrompt">System Prompt</label>
+          <textarea id="systemPrompt" rows="4" placeholder="Customize how the AI responds..."></textarea>
+          <button type="button" id="resetPrompt" class="link-btn">Reset to default</button>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button type="button" id="testBtn" class="btn secondary">Test Connection</button>
+          <button type="submit" class="btn primary">Save Settings</button>
+        </div>
+      </form>
+
+      <footer>
+        <a href="https://github.com/jainil/replyboost-oss" target="_blank">GitHub</a>
+        <span>•</span>
+        <span>v1.0.0</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
